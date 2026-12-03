@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secure-employee-management
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secure-employee-management
+  template:
+    metadata:
+      labels:
+        app: secure-employee-management
+    spec:
+      containers:
+        - name: employee-app
+          image: krishna973/secure-employee-management:latest
+          ports:
+            - containerPort: 5000
+          imagePullPolicy: Always
